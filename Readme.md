@@ -52,7 +52,7 @@ Credit card default prediction is a critical task for financial institutions to 
 |------------|---------|
 | **FastAPI** | Modern, high-performance web framework |
 | **TensorFlow/Keras** | ANN model training and inferencekit-learn** | |
-| **Sci Logistic Regression and Random Forest models |
+| **Scikit-learn** | Logistic Regression and Random Forest models |
 | **Pandas** | Data manipulation and preprocessing |
 | **Joblib** | Model serialization and loading |
 | **Pydantic** | Data validation and settings management |
