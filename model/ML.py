@@ -4,6 +4,10 @@ import pandas as pd
 
 import os
 
+
+model = 'model'
+version = 'v1'
+
 # Disable oneDNN optimizations
 os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
 
@@ -12,14 +16,14 @@ os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'  # only warnings and errors
 
 
 class Prediction:
-    # __slots__ = (
-    #     "_Prediction__df",
-    #     "_Prediction__model",
-    #     "_Prediction__scaled_df",
-    #     "_Prediction__scaler",
-    #     "_Prediction__is_keras",
-    #     "_Prediction__is_scaled_require"
-    # )
+    __slots__ = (
+        "_Prediction__df",
+        "_Prediction__model",
+        "_Prediction__scaled_df",
+        "_Prediction__scaler",
+        "_Prediction__is_keras",
+        "_Prediction__is_scaled_require"
+    )
 
     def __init__(self):
         
@@ -32,7 +36,9 @@ class Prediction:
 
     def load_predict_model(self, model_path, is_scaled_require=True):
         self.__is_scaled_require = is_scaled_require
-
+        
+        model_path = os.path.join(model,version,model_path)
+        
         if model_path.endswith(".keras"):
             self.__model = load_model(model_path)
             self.__is_keras = True

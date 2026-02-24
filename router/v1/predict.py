@@ -5,13 +5,13 @@ from db.schemas import CreditData
 router = APIRouter(prefix='/predict',tags=['ML'])
 
 ann = Prediction()
-ann.load_predict_model(r'model\\ANN.keras')
+ann.load_predict_model('ANN.keras')
 
 logistic = Prediction()
-logistic.load_predict_model(r'model\\Logistic_Model.pkl')
+logistic.load_predict_model('Logistic_Model.pkl')
 
 rfc = Prediction()
-rfc.load_predict_model(r'model\\Random_Forest_Model.pkl',is_scaled_require=False)
+rfc.load_predict_model('Random_Forest_Model.pkl',is_scaled_require=False)
 
 @router.post('/ann')
 def predict_ann(data:CreditData):
@@ -22,6 +22,7 @@ def predict_ann(data:CreditData):
     # Convert to JSON-friendly format
     if hasattr(r, "tolist"):
         r = r.tolist()
+    r = 'No' if r[0] else 'Yes'
     return {"prediction": r}
 
 
@@ -37,6 +38,7 @@ def predict_logistic(data:CreditData):
     # Convert to JSON-friendly format
     if hasattr(r, "tolist"):
         r = r.tolist()
+    r = 'No' if r[0] else 'Yes'
     return {"prediction": r}
 
 
@@ -50,4 +52,6 @@ def predict_random_forest(data:CreditData):
     # Convert to JSON-friendly format
     if hasattr(r, "tolist"):
         r = r.tolist()
+
+    r = 'No' if r[0] else 'Yes'
     return {"prediction": r}
