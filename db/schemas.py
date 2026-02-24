@@ -2,6 +2,21 @@ from pydantic import BaseModel
 
 
 
+class UserBase(BaseModel):
+    username:str
+    email:str
+    password:str
+
+
+class UserDisplay(BaseModel):
+    username:str
+    email:str
+    is_active:bool
+    
+    class Config:
+        from_attributes = True
+
+
 class CreditData(BaseModel):
     LIMIT_BAL: int
     AGE: int
@@ -69,3 +84,4 @@ class CreditData(BaseModel):
                 "MAR_3": 0
             }
         }
+        

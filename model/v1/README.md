@@ -184,7 +184,7 @@ This project is for educational purposes.
 
 ## 👤 Author
 
-Vishal Kirti Sharma - [GitHub](https://github.com/vishalkirtisharma)
+Vishal Sharma - [GitHub](https://github.com/vishalkirtisharma)
 
 ---
 
