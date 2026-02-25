@@ -1,13 +1,16 @@
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 from sqlalchemy.orm import sessionmaker
+from decouple import config
+
+SQLALCHEMY_DATABASE_URL = config("DATABASE_URL", default="sqlite:///db/database.db")
 
 
-SQLALCHEMY_DATABASE_URL = 'sqlite:///db/database.db'
+if SQLALCHEMY_DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+else:
+    engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL,connect_args={
-    'check_same_thread':False
-})
 
 SessionLocal  =sessionmaker(bind=engine,autoflush=False,autocommit=False)
 

@@ -25,3 +25,19 @@ def get_user_by_username(db:Session,username:str):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail=f'User with Username: {username} not found')
     
     return user
+
+
+
+def delete_user(db: Session, username: str):
+    user = db.query(DBUser).filter(DBUser.username == username).first()
+    
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"User with Username: {username} not found"
+        )
+    
+    db.delete(user)
+    db.commit()
+    
+    return {"Success": "Deleted"}

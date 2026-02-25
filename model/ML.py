@@ -46,7 +46,7 @@ class Prediction:
             self.__model = joblib.load(model_path)
 
         if self.__is_scaled_require:
-            self.load_scaler(r'model\\scaler.pkl')
+            self.load_scaler(os.path.join( 'model','scaler.pkl'))
             # self.scaler_transform() 
         
 
