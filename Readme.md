@@ -12,6 +12,7 @@ A production-ready FastAPI-based machine learning service for predicting credit 
 - [Project Structure](#project-structure)
 - [API Endpoints](#api-endpoints)
 - [Installation & Setup](#installation--setup)
+- [Docker Deployment](#docker-deployment)
 - [Usage Examples](#usage-examples)
 - [Additional Professional Enhancements](#additional-professional-enhancements)
 
@@ -43,6 +44,8 @@ Credit card default prediction is a critical task for financial institutions to 
 | **Real-time Predictions** | Fast inference for immediate credit risk assessment |
 | **Model Scalability** | Support for both scaled and non-scaled input features |
 | **Auto-Documentation** | Interactive API docs via Swagger UI |
+| **Docker Support** | Containerized deployment with Docker Compose |
+| **PostgreSQL Database** | Production-ready database integration |
 
 ---
 
@@ -51,11 +54,13 @@ Credit card default prediction is a critical task for financial institutions to 
 | Technology | Purpose |
 |------------|---------|
 | **FastAPI** | Modern, high-performance web framework |
-| **TensorFlow/Keras** | ANN model training and inferencekit-learn** | |
+| **TensorFlow/Keras** | ANN model training and inference |
 | **Scikit-learn** | Logistic Regression and Random Forest models |
 | **Pandas** | Data manipulation and preprocessing |
 | **Joblib** | Model serialization and loading |
 | **Pydantic** | Data validation and settings management |
+| **PostgreSQL** | Database for production deployments |
+| **Docker** | Containerization and deployment |
 
 ---
 
@@ -68,10 +73,13 @@ Project/
 ├── Project.md             # This file
 ├── Readme.md              # Basic project readme
 ├── .gitignore             # Git ignore rules
+├── dockerfile             # Docker image configuration
+├── docker-compose.yml     # Docker Compose orchestration
 │
 ├── db/
 │   ├── model.py           # Database models (reserved for future use)
-│   └── schemas.py         # Pydantic request/response schemas
+│   ├── schemas.py         # Pydantic request/response schemas
+│   └── database.py        # Database connection utilities
 │
 ├── model/
 │   ├── ANN.keras          # Trained ANN model
@@ -81,8 +89,14 @@ Project/
 │   ├── ML.py              # ML prediction wrapper class
 │   └── README.md          # Model training documentation
 │
-└── router/
-    └── ML.py              # API routes and endpoints
+├── router/
+│   ├── user.py            # User authentication routes
+│   └── v1/
+│       └── predict.py     # ML prediction endpoints
+│
+└── auth/
+    ├── jwt.py             # JWT authentication
+    └── oauth2.py          # OAuth2 configuration
 ```
 
 ### Directory Descriptions
@@ -90,9 +104,12 @@ Project/
 | Directory/File | Description |
 |---------------|-------------|
 | `main.py` | FastAPI application initialization and router registration |
+| `dockerfile` | Docker image build configuration |
+| `docker-compose.yml` | Multi-container Docker orchestration |
 | `db/` | Database-related files (schemas for request validation) |
 | `model/` | Trained ML models and prediction logic |
 | `router/` | API route definitions and endpoint handlers |
+| `auth/` | Authentication and authorization utilities |
 
 ---
 
@@ -203,7 +220,8 @@ Predict using Random Forest model.
 **Request Body:** Same as ANN prediction
 
 **Response:**
-```json
+```
+json
 {
     "prediction": [0]
 }
@@ -224,6 +242,7 @@ Predict using Random Forest model.
 
 - Python 3.8+
 - pip or conda package manager
+- Docker & Docker Compose (for containerized deployment)
 
 ### 1. Clone the Repository
 
@@ -290,6 +309,121 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 - API Base: `http://localhost:8000`
 - Swagger Docs: `http://localhost:8000/docs`
 - ReDoc Docs: `http://localhost:8000/redoc`
+
+---
+
+## 🐳 Docker Deployment
+
+### Prerequisites
+
+- Docker Engine 20.10+
+- Docker Compose 2.0+
+
+### Quick Start with Docker Compose
+
+1. **Build and run all services:**
+
+```
+bash
+docker-compose up --build
+```
+
+2. **Run in detached mode:**
+
+```
+bash
+docker-compose up -d
+```
+
+3. **View logs:**
+
+```
+bash
+# All services
+docker-compose logs -f
+
+# Specific service
+docker-compose logs -f fastapi-app
+docker-compose logs -f db
+```
+
+4. **Stop services:**
+
+```
+bash
+docker-compose down
+```
+
+### Building Docker Image Manually
+
+1. **Build the image:**
+
+```
+bash
+docker build -t credit-prediction-api .
+```
+
+2. **Run the container:**
+
+```
+bash
+docker run -d \
+  --name credit-prediction-api \
+  -p 8000:8000 \
+  -v ./model:/app/model \
+  -v ./logs:/app/logs \
+  credit-prediction-api
+```
+
+### Docker Environment Variables
+
+The following environment variables can be configured:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `APP_NAME` | Credit Default Prediction API | Application name |
+| `APP_VERSION` | 1.0.0 | Application version |
+| `HOST` | 0.0.0.0 | Server host |
+| `PORT` | 8000 | Server port |
+| `LOG_LEVEL` | INFO | Logging level |
+| `DATABASE_URL` | postgresql://postgres:postgres123@db:5432/fastapi_db | Database connection string |
+
+### Accessing Services
+
+| Service | URL |
+|---------|-----|
+| API | http://localhost:8000 |
+| Swagger UI | http://localhost:8000/docs |
+| ReDoc | http://localhost:8000/redoc |
+| PostgreSQL | localhost:5432 |
+
+### Useful Docker Commands
+
+```
+bash
+# Rebuild containers
+docker-compose build --no-cache
+
+# Restart a specific service
+docker-compose restart fastapi-app
+
+# Access container shell
+docker exec -it fastapi_container bash
+
+# Check container status
+docker-compose ps
+
+# View resource usage
+docker stats
+```
+
+### Production Considerations
+
+- Update default database credentials in production
+- Enable HTTPS/TLS for production deployments
+- Configure proper logging and monitoring
+- Use Docker secrets for sensitive data
+- Consider using a reverse proxy (nginx) for load balancing
 
 ---
 
